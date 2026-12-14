@@ -12,14 +12,15 @@ modules:
   - type: akmods
     base: main
     nvidia-driver: nvidia-open
-  - type: rpm-ostree
+  - type: dnf
     repos:
-      - https://rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
-      - https://rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
-      - https://github.io/nvidia-container-toolkit.repo
+      nonfree: rpmfusion
+      files: 
+        - https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo
     install:
-      - xorg-x11-drv-nvidia-cuda
-      - nvidia-container-toolkit-base
+      packages:
+        - xorg-x11-drv-nvidia-cuda
+        - nvidia-container-toolkit-base
   - type: kargs
     kargs:
       - rd.driver.blacklist=nouveau
