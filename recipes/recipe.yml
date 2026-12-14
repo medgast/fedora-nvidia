@@ -9,7 +9,28 @@ image-version: 45
 
 modules:
   - type: signing
+  - type: akmods
+    base: main
+    nvidia-driver: nvidia-open
+  - type: rpm-ostree
+    repos:
+      - https://rpmfusion.org/rpmfusion-free-release-45.noarch.rpm
+      - https://rpmfusion.org/rpmfusion-nonfree-release-45.noarch.rpm
+      - https://github.io/nvidia-container-toolkit.repo
+    install:
+      - xorg-x11-drv-nvidia-cuda
+      - nvidia-container-toolkit-base
+  - type: kargs
+    kargs:
+      - rd.driver.blacklist=nouveau
+      - modprobe.blacklist=nouveau
   - type: rpm-ostree
     remove:
       - firefox
       - firefox-langpacks
+  - type: systemd
+    system:
+      enabled:
+        - nvidia-persistenced.service
+        - nvidia-cdi-refresh.service
+        - nvidia-cdi-refresh.path
