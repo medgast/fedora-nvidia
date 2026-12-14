@@ -14,8 +14,8 @@ modules:
     nvidia-driver: nvidia-open
   - type: rpm-ostree
     repos:
-      - https://rpmfusion.org/rpmfusion-free-release-45.noarch.rpm
-      - https://rpmfusion.org/rpmfusion-nonfree-release-45.noarch.rpm
+      - https://rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
+      - https://rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
       - https://github.io/nvidia-container-toolkit.repo
     install:
       - xorg-x11-drv-nvidia-cuda
